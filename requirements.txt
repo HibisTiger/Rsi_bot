@@ -1,0 +1,7 @@
+yfinance
+pandas
+pandas-ta
+fastapi
+uvicorn
+apscheduler
+finance-datareader

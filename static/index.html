@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Trader | Daemon Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/index.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="header glass-panel">
+            <h1 class="gradient-text">Auto Trader Daemon</h1>
+            <p>24/7 Background Market Monitoring & Ranking System</p>
+        </header>
+
+        <div class="content-wrapper">
+            <aside class="sidebar glass-panel">
+                <h2>Scanner Settings</h2>
+                <form id="settings-form">
+                    <div class="form-group">
+                        <label>Target Market</label>
+                        <select id="market-select" class="styled-input">
+                            <option value="US">US Market (Top 40)</option>
+                            <option value="KR">KR Market (KOSPI Top 20)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Target RSI Threshold</label>
+                        <input type="number" id="target_rsi" class="styled-input" value="30.0" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label>SMA Short Length</label>
+                        <input type="number" id="sma_short" class="styled-input" value="20">
+                    </div>
+
+                    <div class="form-group">
+                        <label>SMA Long Length</label>
+                        <input type="number" id="sma_long" class="styled-input" value="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label>RSI Length</label>
+                        <input type="number" id="rsi_len" class="styled-input" value="14">
+                    </div>
+
+                    <div class="controls-group">
+                        <button type="button" class="submit-btn" id="start-btn">▶ Start Monitoring</button>
+                        <button type="button" class="submit-btn stop-btn hidden" id="stop-btn">■ Stop Monitoring</button>
+                    </div>
+                </form>
+                <div class="status-indicator">
+                    <div class="status-dot" id="status-dot"></div>
+                    <span id="status-text">Scanner Stopped</span>
+                </div>
+            </aside>
+
+            <section class="results-area">
+                <div class="results-header">
+                    <h2>Top 10 Detected Stocks</h2>
+                    <span id="last-scan-time" class="timestamp">Last Scan: Never</span>
+                </div>
+                <div id="results-container" class="results-grid">
+                    <div class="empty-state glass-panel">
+                        <p>Waiting for scan results...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

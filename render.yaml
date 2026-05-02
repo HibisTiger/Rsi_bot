@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: auto-trader-daemon
+    env: docker
+    region: singapore
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: TZ
+        value: Asia/Seoul
